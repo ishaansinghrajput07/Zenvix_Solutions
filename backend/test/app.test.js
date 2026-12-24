@@ -20,6 +20,21 @@ test("health and public contact validation routes are available", async (t) => {
     status: "ok",
   });
 
+  for (const origin of [
+    "https://zenvixsolution.com",
+    "https://www.zenvixsolution.com",
+  ]) {
+    const corsResponse = await fetch(`${baseUrl}/api/health`, {
+      method: "OPTIONS",
+      headers: {
+        Origin: origin,
+        "Access-Control-Request-Method": "GET",
+      },
+    });
+    assert.equal(corsResponse.status, 204);
+    assert.equal(corsResponse.headers.get("access-control-allow-origin"), origin);
+  }
+
   const contactResponse = await fetch(`${baseUrl}/api/v1/contact/form`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },

@@ -1,13 +1,31 @@
-# Zenvix Solution — Frontend
+# Zenvix Solution
 
-Premium international EdTech + Career platform. Frontend only (React + Vite + Tailwind + Framer Motion).
+Premium international EdTech + Career platform (React + Vite frontend and modular Express backend).
 
 ## Run locally
 
 ```bash
+cd frontend
 npm install
 npm run dev
 ```
+
+The React/Vite application lives in `frontend/`, and its dependencies are installed in that folder. From the repository root, `npm run dev`, `npm run build`, `npm run preview`, and `npm run lint` still forward to the frontend.
+
+## Backend
+
+The backend follows a route/controller/model/service structure. The public enquiry endpoint stores submissions in MongoDB and sends a confirmation email to the enquirer plus a notification to the configured Zenvix inbox. Both existing enquiry forms continue to update the local admin leads dashboard.
+
+The backend requires Node.js 20.19 or newer.
+
+```powershell
+cd backend
+npm install
+Copy-Item .env.example .env
+npm run dev
+```
+
+Set `MONGO_URI`, `FRONTEND_URL`, and mail settings in `backend/.env`. If Node.js cannot resolve MongoDB's SRV record through the system DNS server, set `MONGO_DNS_SERVERS` to a comma-separated DNS server list (for example, `1.1.1.1,1.0.0.1`). Gmail can use `EMAIL_USER` and an account-specific Google App Password as `EMAIL_PASSWORD`, with `MAIL_TO` for the enquiry inbox; other SMTP providers can use `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, and `MAIL_TO`. Keep credentials out of source control. Configure `VITE_API_BASE_URL` in the frontend when the API is not at `http://localhost:5000/api`.
 
 ## What's built so far
 
@@ -15,9 +33,14 @@ npm run dev
 - **Navbar** — sticky glass navbar, animated dropdowns (Programs / Career / Resources), mobile hamburger menu with accordion submenus.
 - **Hero** — full headline/copy/CTAs/trust-indicator layout, plus the signature "career journey dashboard" visual (`ProgressRail` component) with floating status cards.
 
-Every other section (`Programs`, `LearningExperience`, `CareerSupport`, `HowItWorks`, `SuccessStories`, `About`, `Footer`) is scaffolded as a lightweight placeholder with the correct anchor id, ready to be built out next in the same visual language.
+## Architecture
 
-## Structure
+```text
+frontend/  React/Vite pages, components, assets, and browser services
+backend/   Express API routes, controllers, MongoDB models, and email services
+```
+
+## Frontend structure
 
 ```
 src/

@@ -302,13 +302,7 @@ export default function Navbar() {
             LOGO
         =================================================== */}
 
-        <Link
-          to="/"
-          className="shrink-0"
-          aria-label="Zenvix Solution — Home"
-        >
-          <Logo />
-        </Link>
+        <Logo className="shrink-0" />
 
         {/* ===================================================
             DESKTOP NAVIGATION

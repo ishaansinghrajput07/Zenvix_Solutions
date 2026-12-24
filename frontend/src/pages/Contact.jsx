@@ -9,6 +9,7 @@ import {
   Send,
   Sparkles,
 } from "lucide-react";
+import { submitContactEnquiry } from "../services/contactService";
 
 /* =========================================================
    SUPPORT OPTIONS
@@ -133,6 +134,7 @@ export default function Contact() {
   const [errors, setErrors] = useState({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [submitWarning, setSubmitWarning] = useState("");
 
   /* =======================================================
      HANDLE CHANGE
@@ -209,11 +211,13 @@ export default function Contact() {
   };
 
   /* =======================================================
-     SUBMIT — LOCAL STORAGE ONLY
+     SUBMIT ENQUIRY
   ======================================================= */
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
+
+    if (isSubmitting) return;
 
     /* Validate */
     if (!validateForm()) {
@@ -292,6 +296,26 @@ export default function Contact() {
       window.dispatchEvent(
         new Event("contactLeadAdded")
       );
+
+      try {
+        const response = await submitContactEnquiry(lead);
+
+        if (
+          !response?.email?.customerSent ||
+          !response?.email?.adminSent
+        ) {
+          setSubmitWarning(
+            "Your enquiry is saved on this device, but we couldn't send all notification emails. Please contact us directly if you need a prompt response.",
+          );
+        } else {
+          setSubmitWarning("");
+        }
+      } catch (error) {
+        console.error("Contact enquiry API error:", error);
+        setSubmitWarning(
+          "Your enquiry is saved on this device, but we couldn't notify the Zenvix team. Please contact us directly if you need a prompt response.",
+        );
+      }
 
       /* =====================================================
          SUCCESS
@@ -853,9 +877,8 @@ export default function Contact() {
                 </h2>
 
                 <p className="mt-3 max-w-sm text-sm leading-6 text-slate-500">
-                  Thank you for contacting Zenvix Solution.
-                  Our team will review your enquiry and get
-                  back to you soon.
+                  {submitWarning ||
+                    "Thank you for contacting Zenvix Solution. Our team will review your enquiry and get back to you soon."}
                 </p>
 
                 <button

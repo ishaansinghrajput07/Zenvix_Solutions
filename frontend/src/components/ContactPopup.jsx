@@ -9,6 +9,7 @@ import {
   Sparkles,
   X,
 } from "lucide-react";
+import { submitContactEnquiry } from "../services/contactService";
 
 const supportOptions = [
   "Career Guidance",
@@ -106,6 +107,7 @@ export default function ContactPopup() {
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const [submitError, setSubmitError] = useState("");
+  const [submitWarning, setSubmitWarning] = useState("");
 
   // =====================================================
   // OPEN POPUP AFTER 45 SECONDS
@@ -264,6 +266,7 @@ export default function ContactPopup() {
 
     setIsSubmitting(true);
     setSubmitError("");
+    setSubmitWarning("");
 
     try {
       const now = new Date().toISOString();
@@ -331,6 +334,24 @@ export default function ContactPopup() {
       window.dispatchEvent(
         new Event("contactLeadAdded")
       );
+
+      try {
+        const response = await submitContactEnquiry(newLead);
+
+        if (
+          !response?.email?.customerSent ||
+          !response?.email?.adminSent
+        ) {
+          setSubmitWarning(
+            "Your enquiry is saved on this device, but we couldn't send all notification emails. Please contact us directly if you need a prompt response.",
+          );
+        }
+      } catch (error) {
+        console.error("Popup enquiry API error:", error);
+        setSubmitWarning(
+          "Your enquiry is saved on this device, but we couldn't notify the Zenvix team. Please contact us directly if you need a prompt response.",
+        );
+      }
 
       // =================================================
       // SESSION STATE
@@ -767,9 +788,8 @@ export default function ContactPopup() {
                     </h2>
 
                     <p className="mt-3 max-w-sm text-sm leading-6 text-slate-500">
-                      We've received your enquiry. Our team will
-                      review your details and get back to you
-                      soon.
+                      {submitWarning ||
+                        "We've received your enquiry. Our team will review your details and get back to you soon."}
                     </p>
 
                     <button

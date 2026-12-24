@@ -5,19 +5,25 @@ import connectDB from "./util/db.js";
 
 const port = Number(process.env.PORT) || 5000;
 
-try {
-  if (process.env.MONGO_DNS_SERVERS) {
-    const dnsServers = process.env.MONGO_DNS_SERVERS.split(",").map((server) =>
-      server.trim(),
-    );
-    setServers(dnsServers);
-  }
+async function start() {
+  try {
+    if (process.env.MONGO_DNS_SERVERS) {
+      const dnsServers = process.env.MONGO_DNS_SERVERS
+        .split(",")
+        .map((server) => server.trim());
 
-  await connectDB();
-  app.listen(port, () => {
-    console.log(`Zenvix API listening on port ${port}`);
-  });
-} catch (error) {
-  console.error("Unable to start Zenvix API:", error.message);
-  process.exitCode = 1;
+      setServers(dnsServers);
+    }
+
+    await connectDB();
+
+    app.listen(port, () => {
+      console.log(`Zenvix API listening on port ${port}`);
+    });
+  } catch (error) {
+    console.error("Unable to start Zenvix API:", error.message);
+    process.exitCode = 1;
+  }
 }
+
+start();

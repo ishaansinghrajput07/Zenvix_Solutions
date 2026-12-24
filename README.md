@@ -25,7 +25,7 @@ Copy-Item .env.example .env
 npm run dev
 ```
 
-Set `MONGO_URI`, optional additional comma-separated `FRONTEND_URL` origins, and mail settings in `backend/.env`. The backend allows the production origins `https://zenvixsolution.com` and `https://www.zenvixsolution.com` plus local Vite development by default. If Node.js cannot resolve MongoDB's SRV record through the system DNS server, set `MONGO_DNS_SERVERS` to a comma-separated DNS server list (for example, `1.1.1.1,1.0.0.1`). Gmail can use `EMAIL_USER` and an account-specific Google App Password as `EMAIL_PASSWORD`, with `MAIL_TO` for the enquiry inbox; other SMTP providers can use `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, and `MAIL_TO`. Keep credentials out of source control. Set `VITE_API_BASE_URL` to `https://zenvixsolution.com/api` in the frontend deployment so API calls use the deployed backend.
+Set `MONGO_URI`, optional additional comma-separated `FRONTEND_URL` origins, and mail settings in `backend/.env`. The backend allows the production origins `https://zenvixsolution.com` and `https://www.zenvixsolution.com` plus local Vite development by default. If Node.js cannot resolve MongoDB's SRV record through the system DNS server, set `MONGO_DNS_SERVERS` to a comma-separated DNS server list (for example, `1.1.1.1,1.0.0.1`). Gmail can use `EMAIL_USER` and an account-specific Google App Password as `EMAIL_PASSWORD`, with `MAIL_TO` for the enquiry inbox; other SMTP providers can use `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, and `MAIL_TO`. Keep credentials out of source control. In production, frontend API calls default to the same-origin `/api`; set `VITE_API_BASE_URL` only if the backend uses a different public origin.
 
 ## What's built so far
 
